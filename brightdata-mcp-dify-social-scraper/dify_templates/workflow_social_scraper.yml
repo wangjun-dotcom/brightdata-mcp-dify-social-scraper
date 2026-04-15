@@ -1,0 +1,432 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: brightdata-mcp-TikTok + LinkedIn 社媒采集
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.12@37699cc3d1ea9e006348a7273a514f3ddf60ffb0649dc735c594c8da6a80934b
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1776152765816-source-1776153342176-target
+      source: '1776152765816'
+      sourceHandle: source
+      target: '1776153342176'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1776151970607-source-1776154399013-target
+      source: '1776151970607'
+      sourceHandle: source
+      target: '1776154399013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1776154399013-source-1776152765816-target
+      source: '1776154399013'
+      sourceHandle: source
+      target: '1776152765816'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1776151970607-source-1776154907710-target
+      source: '1776151970607'
+      sourceHandle: source
+      target: '1776154907710'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1776154907710-source-1776152765816-target
+      source: '1776154907710'
+      sourceHandle: source
+      target: '1776152765816'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: http-request
+      id: 1776152765816-source-1776158868435-target
+      source: '1776152765816'
+      sourceHandle: source
+      target: '1776158868435'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: ' TikTok 账号主页 URL'
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: tiktok_url
+        - default: ''
+          hint: ''
+          label: LinkedIn 公司主页 URL
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: linkedin_url
+      height: 135
+      id: '1776151970607'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: url
+            ja_JP: url
+            pt_BR: url
+            zh_Hans: url
+          llm_description: ''
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          url: ''
+        plugin_id: ''
+        plugin_unique_identifier: ''
+        provider_icon: https://upload.dify.ai/files/a30e1412-6e6b-4f5e-b04d-a5165325e51c/file-preview?timestamp=1776154158&nonce=faa9cf9021f48fddbaa83e1da98e38cd&sign=cJFDEYK0E7a9asY15UH-DEDtEm190x2fjcITLM1PWks%3D
+        provider_id: brightdata-mcp
+        provider_name: Bright Data MCP
+        provider_type: mcp
+        selected: false
+        title: web_data_tiktok_profiles
+        tool_configurations: {}
+        tool_description: 'Quickly read structured Tiktok profiles data.
+
+          Requires a valid Tiktok profile URL.
+
+          This can be a cache lookup, so it can be more reliable than scraping'
+        tool_label: web_data_tiktok_profiles
+        tool_name: web_data_tiktok_profiles
+        tool_node_version: '2'
+        tool_parameters:
+          url:
+            type: mixed
+            value: '{{#1776151970607.tiktok_url#}}'
+        type: tool
+      height: 84
+      id: '1776154399013'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_config:
+          jinja2_variables:
+          - value_selector:
+            - '1776154399013'
+            - json
+            value_type: array[object]
+            variable: tiktok_data
+          - value_selector:
+            - '1776154907710'
+            - json
+            value_type: array[object]
+            variable: linkedin_data
+        prompt_template:
+        - id: a930d3ae-96d7-4d39-aecf-38dde554fa18
+          role: system
+          text: "你是一个专业的社媒数据分析师。\n\nTikTok 数据来自 web_data_tiktok_profiles，帖子在 top_posts_data\
+            \ 数组中，字段为：\n  description（内容）、likes（点赞数）、create_time（发布时间）、post_url\n\n\
+            LinkedIn 数据来自 web_data_linkedin_company_profile，帖子在 updates 数组中，字段为：\n\
+            \  text（内容）、likes_count（点赞数）、comments_count（评论数）、date（发布时间）、post_url、title（发帖人）\n\
+            \n请从原始数据中提取帖子信息，严格按照 JSON 数组格式返回，\n每条帖子包含以下字段：\n- platform: 平台名称（TikTok\
+            \ 或 LinkedIn）\n- account: 账号名（TikTok 取顶层 nickname，LinkedIn 取顶层 name）\n\
+            - followers: 粉丝/关注者数量（整数，取顶层 followers 字段）\n- author: 发帖人（TikTok 填账号名，LinkedIn\
+            \ 取 updates[].title）\n- content_summary: 内容摘要（50字以内）\n- post_date: 发布日期（YYYY-MM-DD）\n\
+            - likes: 点赞数（整数，TikTok 用 likes，LinkedIn 用 likes_count）\n- comments: 评论数（整数，TikTok\
+            \ 无此字段填 0，LinkedIn 用 comments_count）\n- post_url: 帖子链接\n只返回 JSON 数组，不要包含其他说明文字。"
+        - edition_type: jinja2
+          id: a8fe0bf9-142f-4280-a4b5-77aed2965320
+          jinja2_text: "=== TikTok 原始数据 ===\r\n{{ tiktok_data }}\r\n\r\n=== LinkedIn\
+            \ 原始数据 ===\r\n{{ linkedin_data }}"
+          role: user
+          text: 'TikTok 帖子数据：{{#1776154399013.text#}}
+
+            LinkedIn 数据：{{#1776154907710.text#}}
+
+            '
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1776152765816'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1776152765816'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1776153342176'
+      position:
+        x: 986
+        y: 282
+      positionAbsolute:
+        x: 986
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: url
+            ja_JP: url
+            pt_BR: url
+            zh_Hans: url
+          llm_description: ''
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          url: ''
+        plugin_id: ''
+        plugin_unique_identifier: ''
+        provider_icon: https://upload.dify.ai/files/a30e1412-6e6b-4f5e-b04d-a5165325e51c/file-preview?timestamp=1776154872&nonce=5565e503a3cf110310f2d81d90423fe4&sign=u3hrYAFZ_NFRVLKixEcM3vYWsyZiZUSmS2ElLzGl10Q%3D
+        provider_id: brightdata-mcp
+        provider_name: Bright Data MCP
+        provider_type: mcp
+        selected: false
+        title: web_data_linkedin_company_profile
+        tool_configurations: {}
+        tool_description: 'Quickly read structured linkedin company profile data
+
+          This can be a cache lookup, so it can be more reliable than scraping'
+        tool_label: web_data_linkedin_company_profile
+        tool_name: web_data_linkedin_company_profile
+        tool_node_version: '2'
+        tool_parameters:
+          url:
+            type: mixed
+            value: '{{#1776151970607.linkedin_url#}}'
+        type: tool
+      height: 84
+      id: '1776154907710'
+      position:
+        x: 382
+        y: 405
+      positionAbsolute:
+        x: 382
+        y: 405
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-34
+            key: ''
+            type: text
+            value: ''
+          type: json
+        headers: ''
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: true
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: ''
+        variables: []
+      height: 82
+      id: '1776158868435'
+      position:
+        x: 986
+        y: 409
+      positionAbsolute:
+        x: 986
+        y: 409
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -85.69947356880948
+      y: 75.70051636546344
+      zoom: 0.8705505632961241
+  rag_pipeline_variables: []
